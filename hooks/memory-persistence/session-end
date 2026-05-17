@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Session-end: nhắc /ck:save nếu chưa save (ck tự detect unsaved session)
+set -euo pipefail
+# Ck session-start hook đã detect unsaved session, không cần làm gì thêm ở đây.
+# File còn lại làm placeholder để hookify có thể ghi đè nếu cần.
+exit 0

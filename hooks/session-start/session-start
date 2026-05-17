@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# SessionStart hook for Superpowers-style auto-bootstrap.
+# Injects the `using-superpowers` skill content so workflow skills auto-trigger.
+#
+# Path resolution: prefer CLAUDE_PROJECT_DIR (set by Claude Code), fall back to
+# computing root from the script's location (this file is at
+# .claude/hooks/session-start/session-start, so root is two levels up).
+
+set -euo pipefail
+
+# Determine .claude root directory
+if [ -n "${CLAUDE_PROJECT_DIR:-}" ] && [ -d "${CLAUDE_PROJECT_DIR}/.claude" ]; then
+    CLAUDE_ROOT="${CLAUDE_PROJECT_DIR}/.claude"
+else
+    # Script is at .claude/hooks/session-start/session-start
+    # so .claude is two levels up.
+    SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+    CLAUDE_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+fi
+
+# Optional legacy-warning (Superpowers compatibility)
+warning_message=""
+legacy_skills_dir="${HOME}/.config/superpowers/skills"
+if [ -d "$legacy_skills_dir" ]; then
+    warning_message="\n\n<important-reminder>⚠️ Legacy Superpowers skills detected at ~/.config/superpowers/skills. Move them to ~/.claude/skills then delete the legacy directory.</important-reminder>"
+fi
+
+# Read using-superpowers skill content
+SKILL_FILE="${CLAUDE_ROOT}/skills/using-superpowers/SKILL.md"
+if [ ! -f "$SKILL_FILE" ]; then
+    # Silent exit — don't pollute the context with an error message every session.
+    exit 0
+fi
+using_superpowers_content=$(cat "$SKILL_FILE")
+
+# JSON-escape helper (parameter substitution — fast)
+escape_for_json() {
+    local s="$1"
+    s="${s//\\/\\\\}"
+    s="${s//\"/\\\"}"
+    s="${s//$'\n'/\\n}"
+    s="${s//$'\r'/\\r}"
+    s="${s//$'\t'/\\t}"
+    printf '%s' "$s"
+}
+
+using_superpowers_escaped=$(escape_for_json "$using_superpowers_content")
+warning_escaped=$(escape_for_json "$warning_message")
+session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers (the Superpowers ⊕ ECC bundle).\n\n**Below is the full content of your 'using-superpowers' skill — your introduction to the skill system. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n\n${warning_escaped}\n</EXTREMELY_IMPORTANT>"
+
+printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+
+exit 0

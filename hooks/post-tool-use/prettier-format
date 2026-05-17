@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Auto-prettier khi edit .ts/.tsx/.js/.jsx (silent fail nếu không có prettier)
+set -euo pipefail
+read -r INPUT
+FILE=$(echo "$INPUT" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
+
+if [[ "$FILE" =~ \.(ts|tsx|js|jsx|mjs|cjs)$ ]] && command -v prettier >/dev/null 2>&1; then
+  prettier --write "$FILE" >/dev/null 2>&1 || true
+fi
+echo '{}'

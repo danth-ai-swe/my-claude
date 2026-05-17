@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"D:\\\\New folder\\\\.claude\" -Recurse -Directory)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "PowerShell(ls *)",
+      "Bash(Get-ChildItem *)",
+      "Bash(grep -v '^$')",
+      "Bash(mkdir -p \"D:/New folder/.claude/scripts/legacy\")",
+      "Bash(mv \"D:/New folder/.claude/scripts/install-skills.sh\" \"D:/New folder/.claude/scripts/install-skills.ps1\" \"D:/New folder/.claude/scripts/cleanup-duplicates.sh\" \"D:/New folder/.claude/scripts/cleanup-duplicates.ps1\" \"D:/New folder/.claude/scripts/legacy/\")",
+      "Bash(grep -v \"^[a-z]*$\")",
+      "Bash(cp 'D:/New folder/everything-claude-code-main/commands/__TRACKED_VAR__.md' 'D:/New folder/.claude/commands/')",
+      "Bash(find 'D:/New folder/.claude/commands' -maxdepth 1 -name *.md)",
+      "Bash(grep -c \"^---$\" \"D:/New folder/.claude/PRESENTATION.md\")",
+      "Bash(echo \"Slide separators: $\\(grep -c \"^---$\" \"D:/New folder/.claude/PRESENTATION.md\"\\)\")",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

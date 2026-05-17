@@ -1,0 +1,45 @@
+{
+  "_README": "Starter MCP config - TOP 6 servers cho stack web/java/python/typescript. Copy paste vào ~/.claude.json (mcpServers key). Reference toàn bộ 27 server: xem mcp-servers.json. Quy tắc: enable < 10 để context window không bị bloat.",
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      },
+      "description": "GitHub PR/issue/repo operations - core dev workflow"
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "Live documentation lookup - resolve-library-id + query-docs"
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "description": "Chain-of-thought reasoning - cho complex tasks"
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${HOME}/projects"
+      ],
+      "description": "Filesystem operations - đổi path cho phù hợp"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp", "--browser", "chrome"],
+      "description": "Browser automation - cho frontend E2E"
+    },
+    "exa-web-search": {
+      "command": "npx",
+      "args": ["-y", "exa-mcp-server"],
+      "env": {
+        "EXA_API_KEY": "${EXA_API_KEY}"
+      },
+      "description": "Web research - fallback sau GitHub search và Context7"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Nhắc dùng tmux cho lệnh dài. Output đúng schema PreToolUse.
+set -euo pipefail
+
+read -r INPUT 2>/dev/null || INPUT="{}"
+CMD=$(echo "$INPUT" | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
+
+if echo "$CMD" | grep -qE '\b(npm[[:space:]](run|install|test|build|create)|pnpm[[:space:]]|yarn[[:space:]]|cargo[[:space:]](build|test|run)|pytest|docker[[:space:]]build|gradle[[:space:]]build)\b'; then
+  cat << 'EOJ'
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"💡 Lệnh có thể chạy lâu. Cân nhắc dùng tmux + check định kỳ (1m→2m→4m exp backoff) thay vì block conversation."}}
+EOJ
+fi
+# Default: exit silent (no JSON needed if no context to inject)
+exit 0

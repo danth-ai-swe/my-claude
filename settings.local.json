@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(ck)",
+      "Skill(brainstorming)",
+      "Bash(node \"/d/New folder/.claude/skills/ck/commands/save.mjs\")",
+      "Bash(node \"/d/New folder/.claude/skills/ck/commands/save.mjs\" --init)",
+      "Bash(node *)"
+    ]
+  }
+}

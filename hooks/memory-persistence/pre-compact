@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# PreCompact hook — đúng schema Claude Code 2.x
+# Schema cho PreCompact KHÔNG accept hookSpecificOutput.additionalContext.
+# Dùng top-level systemMessage để inject reminder vào view của Claude.
+set -euo pipefail
+
+read -r INPUT 2>/dev/null || INPUT="{}"
+
+cat << 'EOJ'
+{"systemMessage":"📓 Sắp compact context. Chạy /ck:save trước để lưu summary + leftOff + nextSteps; continuous-learning-v2 đã capture tool use qua observe hook rồi."}
+EOJ

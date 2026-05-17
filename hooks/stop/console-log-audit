@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Cảnh báo nếu có console.log/debugger còn sót
+set -euo pipefail
+cd "${CLAUDE_PROJECT_DIR:-.}"
+HITS=$(git diff --name-only HEAD 2>/dev/null | xargs -I{} grep -l -E 'console\.log|debugger' {} 2>/dev/null || true)
+if [ -n "$HITS" ]; then
+  echo "{\"hookSpecificOutput\":{\"additionalContext\":\"⚠️ console.log/debugger còn trong: $HITS\"}}"
+else
+  echo '{}'
+fi
